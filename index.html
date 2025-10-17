@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>قيث هيب — هدية ملكية</title>
+
+<!-- خطوط عربية جميلة -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1: linear-gradient(135deg,#84d2ff 0%, #6a5aff 60%);
+    --bg2: linear-gradient(135deg,#ffd6f0 0%, #9b59b6 60%);
+    --bg3: linear-gradient(135deg,#fff5fb 0%, #e9d7ff 60%);
+    --accent-gold: linear-gradient(90deg,#f6d365,#fda085);
+    --glass: rgba(255,255,255,0.12);
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    --btn-height: 70px;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: 'Cairo', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    background: var(--bg1);
+    transition: background 900ms cubic-bezier(.2,.9,.2,1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  /* إطار مركزي */
+  .stage{
+    width: min(920px, 94vw);
+    height: min(620px, 88vh);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding: 28px;
+    backdrop-filter: blur(6px);
+    overflow:hidden;
+  }
+
+  /* زر مركزي 3D (مزيج الزجاجي - المعدني - المضيء) */
+  .btn-3d{
+    --g1: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+    appearance:none;
+    border: none;
+    height: var(--btn-height);
+    padding: 0 38px;
+    font-size: 1.35rem;
+    font-weight:700;
+    border-radius: 44px;
+    cursor: pointer;
+    color: white;
+    letter-spacing: 0.6px;
+    position: relative;
+    display: inline-flex;
+    align-items:center;
+    justify-content:center;
+    transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s;
+    transform-style: preserve-3d;
+    box-shadow: 0 18px 40px rgba(26,13,84,0.28), inset 0 -6px 18px rgba(0,0,0,0.18);
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+    overflow: hidden;
+    min-width: 260px;
+  }
+
+  /* layered shine and metallic stripe */
+  .btn-3d::before,
+  .btn-3d::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+  }
+  .btn-3d::before{
+    background: linear-gradient(120deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    mix-blend-mode: overlay;
+    transform: translateZ(20px) scale(1.05);
+    opacity:0.95;
+  }
+  .btn-3d::after{
+    width: 50%;
+    height: 240%;
+    left: -10%;
+    top: -70%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.16), rgba(255,255,255,0));
+    transform: rotate(20deg);
+    opacity:0.7;
+    filter: blur(12px);
+  }
+
+  /* glow ring */
+  .btn-3d .glow{
+    position:absolute;
+    inset: -6px;
+    border-radius: inherit;
+    background: radial-gradient(60% 60% at 10% 10%, rgba(255,255,255,0.08), rgba(255,255,255,0) 30%);
+    mix-blend-mode: screen;
+    pointer-events:none;
+  }
+
+  .btn-3d:hover{
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 28px 60px rgba(26,13,84,0.36);
+  }
+
+  /* زر كل صفحة بلون مختلف (حسب الخطوة) */
+  .btn-1{ background: linear-gradient(180deg,#5ad1ff,#7b5bff); }
+  .btn-2{ background: linear-gradient(180deg,#ffd1ea,#8b5fb8); color:#270a3a; }
+  .btn-3{ background: linear-gradient(180deg,#fff0f6,#ffd6ea); color:#3a0b2a; box-shadow: 0 12px 30px rgba(150,40,120,0.18); }
+
+  /* عنوان / وصف مختصر */
+  .meta{
+    text-align:center;
+    color: rgba(255,255,255,0.95);
+    text-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    margin-bottom: 18px;
+  }
+  .meta h1{
+    margin:0;
+    font-size: 1.7rem;
+    font-weight:900;
+  }
+  .meta p{
+    margin:6px 0 0;
+    opacity:0.95;
+    font-size: 0.95rem;
+  }
+
+  /* الصفحة الأخيرة */
+  .final{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:18px;
+    width:100%;
+    height:100%;
+    position:relative;
+    z-index:2;
+  }
+
+  .final .message{
+    font-family: 'Amiri', serif;
+    font-size: 2.1rem;
+    font-weight:900;
+    padding: 18px 28px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    color: #2a0e4a;
+    letter-spacing: 0.6px;
+    text-shadow: 0 6px 18px rgba(255,230,200,0.06);
+    display:inline-block;
+    transform: translateY(0);
+    white-space: nowrap; /* ensure one line */
+  }
+
+  /* gold-ish stroke & gradient on text */
+  .gold-text{
+    background: linear-gradient(90deg,#f6d365,#fda085);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight:900;
+    font-size:2.3rem;
+  }
+
+  /* hearts container (absolute, fills) */
+  .hearts {
+    pointer-events:none;
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    z-index:1;
+  }
+
+  /* small subtle ornaments */
+  .ornament {
+    position:absolute;
+    inset:auto;
+    width:120px;height:120px;border-radius:16px;
+    filter: blur(14px);
+    opacity:0.14;
+    z-index:0;
+  }
+
+  /* instructions footer */
+  .footerHint{
+    position:absolute;
+    bottom:12px;
+    left:12px;
+    font-size:0.9rem;
+    color: rgba(255,255,255,0.9);
+    opacity:0.95;
+  }
+
+  /* responsive */
+  @media (max-width:560px){
+    .stage{ padding:16px; border-radius:18px; }
+    .meta h1{ font-size:1.3rem; }
+    .btn-3d{ min-width: 200px; height:60px; font-size:1.05rem; border-radius:34px;}
+    .final .message{ font-size:1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage" role="main" aria-live="polite">
+  <!-- محتوى ديناميكي يُبنى بالـ JS -->
+</div>
+
+<div style="position:fixed;right:12px;bottom:12px;color:#111;background:rgba(255,255,255,0.06);padding:8px 12px;border-radius:12px;font-weight:700;font-family:Cairo, sans-serif;">
+  قيث هيب — تصميم ملكي
+</div>
+
+<script>
+/* ==== إعدادات التصميم (قابل للتعديل لاحقاً) ==== */
+const pages = [
+  {
+    bg: "var(--bg1)",
+    title: "أهلاً بك في قيث هيب",
+    subtitle: "اضغط على الزر لتنتقل",
+    btnText: "اضغط هنا",
+    btnClass: "btn-1"
+  },
+  {
+    bg: "var(--bg2)",
+    title: "يا أهلاً",
+    subtitle: "مرة ثانية — استمر",
+    btnText: "اضغط هنا مرةً ثانية",
+    btnClass: "btn-2"
+  },
+  {
+    bg: "var(--bg3)",
+    title: "صفحة رائعة",
+    subtitle: "اللمسة الأخيرة",
+    btnText: "اضغط هنا آخر مرة",
+    btnClass: "btn-3"
+  }
+];
+
+const finalMessage = "أحبك في ﷲ يا خوي عبد الملك";
+
+/* عنصر العرض */
+const stage = document.getElementById('stage');
+let step = 0;
+
+/* Render function */
+function render(){
+  // تعديل الخلفية الرئيسية
+  document.documentElement.style.setProperty('--current-bg', pages[step]?.bg || 'var(--bg3)');
+  document.body.style.background = pages[step] ? pages[step].bg : 'var(--bg3)';
+
+  // تفريغ المرحلة
+  stage.innerHTML = '';
+
+  if(step < pages.length){
+    // صفحة عادية مع عنوان وزر
+    const box = document.createElement('div');
+    box.style.width = '100%';
+    box.style.height = '100%';
+    box.style.display = 'flex';
+    box.style.flexDirection = 'column';
+    box.style.alignItems = 'center';
+    box.style.justifyContent = 'center';
+    box.style.gap = '18px';
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.innerHTML = `<h1>${pages[step].title}</h1><p>${pages[step].subtitle}</p>`;
+
+    const btn = document.createElement('button');
+    btn.className = 'btn-3d ' + pages[step].btnClass;
+    btn.innerHTML = `<span style="position:relative;z-index:2">${pages[step].btnText}</span><span class="glow"></span>`;
+    btn.addEventListener('click', () => {
+      step++;
+      render();
+    });
+
+    // ornament decoration small
+    const ornament = document.createElement('div');
+    ornament.className = 'ornament';
+    ornament.style.background = 'radial-gradient(circle at 20% 20%, rgba(255,255,255,0.14), rgba(0,0,0,0))';
+    ornament.style.right = '18px';
+    ornament.style.top = '18px';
+    ornament.style.opacity = 0.12;
+
+    box.appendChild(meta);
+    box.appendChild(btn);
+    stage.appendChild(box);
+    stage.appendChild(ornament);
+
+  } else {
+    // النهاية: رسالة + قلوب متفجرة + تشغيل الموسيقى
+    const finalWrap = document.createElement('div');
+    finalWrap.className = 'final';
+
+    const message = document.createElement('div');
+    message.className = 'message';
+    message.innerHTML = `<span class="gold-text">${finalMessage}</span>`;
+
+    const hearts = document.createElement('div');
+    hearts.className = 'hearts';
+    hearts.id = 'hearts';
+
+    finalWrap.appendChild(message);
+    stage.appendChild(finalWrap);
+    stage.appendChild(hearts);
+
+    // أضف بعض الزخارف الضبابية
+    const o1 = document.createElement('div'); o1.className='ornament'; o1.style.right='10px'; o1.style.bottom='20px'; o1.style.background='radial-gradient(circle at 30% 30%, #ffd6f0, transparent)';
+    const o2 = document.createElement('div'); o2.className='ornament'; o2.style.left='18px'; o2.style.top='30px'; o2.style.background='radial-gradient(circle at 30% 30%, #cde6ff, transparent)';
+    stage.appendChild(o1); stage.appendChild(o2);
+
+    // ابدأ تأثير القلوب المتفجرة
+    startHeartBurst();
+
+    // شغّل الموسيقى (لاحظ: هذه الدالة تعطي صوتاً مولداً عبر WebAudio)
+    playGentleNasheed();
+  }
+}
+
+/* ==== قلوب متحركة (تفجّر وتتناثر) ==== */
+function startHeartBurst(){
+  const container = document.getElementById('hearts');
+  if(!container) return;
+
+  // تنظيف
+  container.innerHTML = '';
+
+  const colors = ['#ff6b9f','#ffc6e6','#ffd57a','#9b59b6','#6ad1ff','#ff7fb3','#ffd1ea'];
+  const totalBursts = 18;
+  let created = 0;
+
+  function burstOnce(){
+    const count = 8 + Math.floor(Math.random()*6);
+    const centerX = window.innerWidth * (0.45 + (Math.random()-0.5)*0.18);
+    const centerY = window.innerHeight * (0.45 + (Math.random()-0.5)*0.18);
+
+    for(let i=0;i<count;i++){
+      const heart = document.createElement('div');
+      heart.className = 'h';
+      const size = 12 + Math.random()*26;
+      heart.style.position='absolute';
+      heart.style.left = (centerX + (Math.random()-0.5)*80) + 'px';
+      heart.style.top = (centerY + (Math.random()-0.5)*40) + 'px';
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+      heart.style.background = colors[Math.floor(Math.random()*colors.length)];
+      heart.style.borderRadius = '16px 16px 0 0';
+      heart.style.transform = 'rotate(45deg) scale(1)';
+      heart.style.opacity = '1';
+      heart.style.zIndex = 3;
+      heart.style.boxShadow = '0 6px 18px rgba(0,0,0,0.12)';
+      heart.style.pointerEvents='none';
+
+      // create inner pseudo-heart shape via ::after and ::before using wrapper
+      heart.style.clipPath = 'path("M10 30 C 10 10 40 10 40 30 C 40 45 10 58 10 70 C 10 58 -20 45 -20 30 C -20 10 10 10 10 30 Z")';
+
+      container.appendChild(heart);
+
+      // animate using JS for more control (velocity & fade)
+      const ang = Math.random() * Math.PI * 2;
+      const speed = 2 + Math.random()*6;
+      const vx = Math.cos(ang) * speed * (0.6 + Math.random()*1.2);
+      const vy = Math.sin(ang) * speed * (0.6 + Math.random()*1.2) - (2 + Math.random()*2);
+
+      let life = 0;
+      const lifeMax = 60 + Math.random()*40;
+
+      const id = setInterval(() => {
+        life++;
+        const x = parseFloat(heart.style.left);
+        const y = parseFloat(heart.style.top);
+        heart.style.left = (x + vx) + 'px';
+        heart.style.top = (y + vy + (life*0.06)) + 'px';
+        heart.style.transform = `rotate(${life*2 + (Math.random()*50)}deg) scale(${1 - life/lifeMax * 0.65})`;
+        heart.style.opacity = String(1 - life / lifeMax);
+        if(life > lifeMax){
+          clearInterval(id);
+          if(heart.parentNode) heart.parentNode.removeChild(heart);
+        }
+      }, 16);
+    }
+
+    created++;
+    if(created < totalBursts){
+      setTimeout(burstOnce, 220 + Math.random()*420);
+    }
+  }
+
+  // ابدأ فوراً
+  burstOnce();
+}
+
+/* ==== WebAudio: مولّد موسيقى ناعمة شبيهة بالأنشودات (آمنة، بدون حقوق) ==== */
+let audioCtx, masterGain, isPlaying = false, noteSchedule = [];
+
+function playGentleNasheed(){
+  try{
+    if(isPlaying) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.0; // نبدأ بصمت ثم نتلاشى
+    masterGain.connect(audioCtx.destination);
+
+    // reverb (convolver with simple impulse response)
+    const convolver = audioCtx.createConvolver();
+    convolver.buffer = makeReverbBuffer(audioCtx, 1.6);
+    const dry = audioCtx.createGain(); dry.gain.value = 0.6;
+    const wet = audioCtx.createGain(); wet.gain.value = 0.28;
+
+    masterGain.connect(dry); dry.connect(audioCtx.destination);
+    masterGain.connect(convolver); convolver.connect(wet); wet.connect(audioCtx.destination);
+
+    // simple ambient pad + pluck pattern
+    const now = audioCtx.currentTime;
+    const tempo = 60; // lento
+    const beat = 60/tempo;
+
+    // chord progression (in A minor-ish modal feel)
+    const chordSeq = [
+      ['A3','E4','A4'],
+      ['G3','D4','G4'],
+      ['F3','C4','F4'],
+      ['E3','B3','E4']
+    ];
+
+    // schedule long pad chords
+    chordSeq.forEach((chord,i) => {
+      playPadChord(chord, now + i*4*beat, 3.6);
+    });
+
+    // gentle pluck arpeggio (repeating)
+    const arpeggioNotes = ['A4','C5','E5','A5','G4','B4','D5','G5'];
+    let offset = 0;
+    for(let i=0;i<32;i++){
+      const n = arpeggioNotes[i % arpeggioNotes.length];
+      playPluck(n, now + 0.4 + i*0.28, 0.22, 0.26);
+    }
+
+    // fade in
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(0, now);
+    masterGain.gain.linearRampToValueAtTime(0.85, now + 1.2);
+
+    isPlaying = true;
+
+    // stop after some time and restart a gentle loop
+    setTimeout(() => {
+      // schedule another cycle (simple loop by scheduling more notes)
+      scheduleLoop();
+    }, 7000);
+
+  }catch(e){
+    console.warn('Audio failed:', e);
+  }
+}
+
+function scheduleLoop(){
+  if(!audioCtx) return;
+  const now = audioCtx.currentTime + 0.2;
+  // repeat chords
+  const chordSeq = [
+    ['A3','E4','A4'],
+    ['G3','D4','G4'],
+    ['F3','C4','F4'],
+    ['E3','B3','E4']
+  ];
+  chordSeq.forEach((chord,i) => { playPadChord(chord, now + i*4*0.5* (60/60), 3.6); });
+  const arpeggioNotes = ['A4','C5','E5','A5','G4','B4','D5','G5'];
+  for(let i=0;i<32;i++){
+    const n = arpeggioNotes[i % arpeggioNotes.length];
+    playPluck(n, now + 0.4 + i*0.28, 0.22, 0.26);
+  }
+  // loop again
+  setTimeout(scheduleLoop, 9000);
+}
+
+/* Helpers: oscillators for pad and pluck */
+function playPadChord(noteNames, startTime, duration){
+  const detuned = (Math.random()-0.5)*4;
+  const freqs = noteNames.map(n => noteToFreq(n));
+  freqs.forEach((f,idx) => {
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = f + detuned * (idx - 1);
+    const g = audioCtx.createGain();
+    g.gain.value = 0;
+    // lowpass to soften
+    const lp = audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 1200;
+    osc.connect(g); g.connect(lp); lp.connect(masterGain);
+    osc.start(startTime);
+    // envelope
+    g.gain.setValueAtTime(0, startTime);
+    g.gain.linearRampToValueAtTime(0.28, startTime + 0.6);
+    g.gain.linearRampToValueAtTime(0.18, startTime + duration - 0.9);
+    g.gain.linearRampToValueAtTime(0.0, startTime + duration);
+    osc.stop(startTime + duration + 0.05);
+  });
+}
+
+function playPluck(noteName, startTime, dur=0.25, amp=0.6){
+  const f = noteToFreq(noteName);
+  const osc = audioCtx.createOscillator();
+  osc.type = 'triangle';
+  osc.frequency.value = f;
+  const g = audioCtx.createGain(); g.gain.value = 0;
+  // short highpass to make it clear
+  const hp = audioCtx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value = 120;
+  osc.connect(g); g.connect(hp); hp.connect(masterGain);
+  osc.start(startTime);
+  g.gain.setValueAtTime(0, startTime);
+  g.gain.linearRampToValueAtTime(amp, startTime + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.001, startTime + dur);
+  osc.stop(startTime + dur + 0.02);
+}
+
+/* small reverb buffer generator (simple) */
+function makeReverbBuffer(ctx, seconds){
+  const rate = ctx.sampleRate;
+  const length = rate * seconds;
+  const buffer = ctx.createBuffer(2, length, rate);
+  for(let ch=0;ch<2;ch++){
+    const data = buffer.getChannelData(ch);
+    for(let i=0;i<length;i++){
+      // exponential decay noise
+      data[i] = (Math.random()*2-1) * Math.pow(1 - i/length, 3);
+    }
+  }
+  return buffer;
+}
+
+/* note to frequency helper (A4 = 440) */
+function noteToFreq(note){
+  // simple map for common notes (safer than parsing complex names)
+  const map = {
+    'A3':220,'B3':246.94,'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.00,
+    'A4':440,'B4':493.88,'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99
+  };
+  return map[note] || 440;
+}
+
+/* ==== تهيئة العرض عند التحميل ==== */
+render();
+
+/* تلميح: إعادة التشغيل إن أردت العودة لبداية العرض */
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'r' || e.key === 'R'){
+    step = 0;
+    render();
+    // stop audio
+    if(audioCtx){
+      try{ audioCtx.close(); }catch{}
+      audioCtx = null; isPlaying = false;
+    }
+  }
+});
+</script>
+
+</body>
+  </html>
